@@ -11,9 +11,12 @@ import me.rexsystems.rexMines.mine.MineManager;
 import me.rexsystems.rexMines.mine.Notifier;
 import me.rexsystems.rexMines.selection.SelectionManager;
 import org.bukkit.command.PluginCommand;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class RexMines extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 35999;
 
     private ConfigManager configManager;
     private MineManager mines;
@@ -45,6 +48,7 @@ public final class RexMines extends JavaPlugin {
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             PlaceholderHook.register(this);
         }
+        new Metrics(this, BSTATS_PLUGIN_ID);
         getLogger().info("RexMines enabled.");
     }
 
