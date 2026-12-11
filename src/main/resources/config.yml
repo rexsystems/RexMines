@@ -1,0 +1,173 @@
+config-version: 1
+
+# Text uses MiniMessage (<gold>, <#ff8800>, <gradient:...>) and also reads &a and &#ff8800 codes.
+# Mines are saved one per file in plugins/RexMines/mines/.
+
+settings:
+  # Most blocks placed in one tick during a reset. On Folia the work is spread over
+  # the region threads that own each chunk. Lower it if a big mine causes lag spikes.
+  blocks-per-tick: 40000
+  # true: block chances are scaled so the mine is always full, even if they add up to 70% or 130%.
+  # false: chances are read as real percents and whatever is left under 100% stays air.
+  normalize-composition: true
+  # Starting values for a new mine. Change them per mine with /rexmines timer and /rexmines percent.
+  default-reset-interval: 600
+  default-reset-percent: 0
+  # A block placed inside a mine counts as one mined block put back.
+  track-placed-blocks: true
+  # Blocks destroyed by TNT, creepers and beds count as mined.
+  track-explosions: true
+
+wand:
+  material: BLAZE_ROD
+  name: "<gold>RexMines Wand"
+  lore:
+    - "<gray>Left click a block <dark_gray>- <white>position 1"
+    - "<gray>Right click a block <dark_gray>- <white>position 2"
+    - "<gray>Then run <white>/rexmines create <name>"
+
+reset:
+  # Seconds before a timed reset when players are warned.
+  warnings: [60, 30, 10, 5, 3, 2, 1]
+  # Who sees warnings and reset notices: nearby, world, server or none.
+  broadcast: nearby
+  # Blocks from the mine's edge that count as nearby.
+  nearby-radius: 48
+  # Show warnings in chat or actionbar.
+  warning-display: chat
+  # Players inside a mine are moved to its spawn before it refills.
+  # Without a spawn set, they go to the middle of the mine's top.
+  teleport-players: true
+  warning-sound:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.8
+    pitch: 1.4
+  reset-sound:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_PLING
+    volume: 1.0
+    pitch: 1.2
+
+gui:
+  title: "<dark_gray>Mine <white>{mine}"
+  filler: GRAY_STAINED_GLASS_PANE
+  off: "off"
+  mode-scaled: "scaled to fill the mine"
+  mode-air: "rest is air"
+  block-name: "<white>{block}"
+  block-lore:
+    - "<gray>Chance: <gold>{percent}%"
+    - "<gray>Real share: <gold>{share}%"
+    - ""
+    - "<gray>Left click <white>+1%"
+    - "<gray>Right click <white>-1%"
+    - "<gray>Shift-left click <white>+10%"
+    - "<gray>Shift-right click <red>remove"
+  info-name: "<gold>{mine}"
+  info-lore:
+    - "<gray>Blocks: <white>{blocks} <dark_gray>(total {total}%)"
+    - "<gray>Chances: <white>{mode}"
+    - "<gray>Mined: <white>{mined}%"
+    - "<gray>Volume: <white>{volume} blocks"
+    - "<gray>Resets: <white>{resets}"
+    - ""
+    - "<gray>Click a block in your inventory to add it."
+  timer-name: "<yellow>Reset timer: <white>{interval}"
+  timer-lore:
+    - "<gray>Next reset in <white>{time}"
+    - ""
+    - "<gray>Left click <white>+30s <dark_gray>| <gray>shift <white>+5m"
+    - "<gray>Right click <white>-30s <dark_gray>| <gray>shift <white>-5m"
+  percent-name: "<yellow>Reset when mined: <white>{reset-percent}"
+  percent-lore:
+    - "<gray>Mined now: <white>{mined}%"
+    - ""
+    - "<gray>Left click <white>+5% <dark_gray>| <gray>shift <white>+25%"
+    - "<gray>Right click <white>-5% <dark_gray>| <gray>shift <white>-25%"
+  reset-name: "<red>Reset now"
+  reset-lore:
+    - "<gray>Refills the mine right away."
+  close-name: "<red>Close"
+
+messages:
+  prefix: "<dark_gray>[<gold>Mines</gold>]</dark_gray> "
+  help-header: "<prefix><white>RexMines"
+  help:
+    - "<gray>/rexmines wand <dark_gray>- <gray>get the selection wand"
+    - "<gray>/rexmines pos1 | pos2 <dark_gray>- <gray>set a corner where you stand"
+    - "<gray>/rexmines create <name> <dark_gray>- <gray>make a mine from your selection"
+    - "<gray>/rexmines edit <mine> <dark_gray>- <gray>open the editor"
+    - "<gray>/rexmines set <mine> <block> <percent> <dark_gray>- <gray>add or change a block"
+    - "<gray>/rexmines remove <mine> <block> <dark_gray>- <gray>take a block out"
+    - "<gray>/rexmines timer <mine> <time|off> <dark_gray>- <gray>reset every 10m, 1h, 90s"
+    - "<gray>/rexmines percent <mine> <percent|off> <dark_gray>- <gray>reset when this much is mined"
+    - "<gray>/rexmines setspawn <mine> [clear] <dark_gray>- <gray>where players go on reset"
+    - "<gray>/rexmines displayname <mine> <text> <dark_gray>- <gray>name shown in messages"
+    - "<gray>/rexmines reset <mine> | resetall <dark_gray>- <gray>refill now"
+    - "<gray>/rexmines info <mine> | list | tp <mine>"
+    - "<gray>/rexmines redefine <mine> | delete <mine> | reload"
+  no-permission: "<prefix><red>You do not have permission."
+  players-only: "<prefix><red>Only a player can do that."
+  reloaded: "<prefix><green>RexMines reloaded. {count} mine(s) loaded."
+  inventory-full: "<prefix><red>Your inventory is full."
+  wand-given: "<prefix><gray>Left click a block for position 1 and right click for position 2."
+  position-set: "<prefix><gray>Position {position} set to <white>{x}, {y}, {z}<gray>."
+  position-set-full: "<prefix><gray>Position {position} set to <white>{x}, {y}, {z}<gray>. Selection: <white>{size} <dark_gray>({volume} blocks)"
+  selection-missing: "<prefix><red>Set both positions first with the wand or /rexmines pos1 and pos2."
+  selection-worlds: "<prefix><red>Both positions must be in the same world."
+  invalid-name: "<prefix><red>Use 1 to 32 letters, numbers or dashes for the name."
+  mine-exists: "<prefix><red>A mine called <white>{mine}<red> already exists."
+  mine-unknown: "<prefix><red>No mine called <white>{mine}<red>."
+  mine-created: "<prefix><green>Mine <white>{mine}<green> created <dark_gray>({size}, {volume} blocks)<green>. Add blocks with <white>/rexmines edit {id}<green>."
+  mine-redefined: "<prefix><green>Mine <white>{mine}<green> now covers <white>{min}<green> to <white>{max}<green>."
+  mine-deleted: "<prefix><gray>Mine <white>{mine}<gray> deleted. Its blocks were left as they are."
+  list-empty: "<prefix><gray>There are no mines yet."
+  list-header: "<prefix><white>Mines <dark_gray>({count})"
+  list-entry: " <dark_gray>- <white>{mine} <dark_gray>({id}) <gray>mined <white>{mined}% <gray>next reset <white>{time}"
+  info:
+    - "<prefix><white>{mine} <dark_gray>({id})"
+    - " <gray>World: <white>{world} <gray>from <white>{min} <gray>to <white>{max}"
+    - " <gray>Size: <white>{size} <dark_gray>({volume} blocks)"
+    - " <gray>Timer: <white>{interval} <gray>next in <white>{time}"
+    - " <gray>Reset when mined: <white>{reset-percent} <gray>now <white>{mined}%"
+    - " <gray>Resets so far: <white>{resets}"
+    - " <gray>Blocks <dark_gray>(total {total}%)<gray>:"
+  info-block: "  <dark_gray>- <white>{block} <gold>{percent}%"
+  info-no-blocks: "  <red>No blocks yet. Use /rexmines set {id} <block> <percent>."
+  not-a-block: "<prefix><red>{block} is not a block."
+  invalid-percent: "<prefix><red>{value} is not a percent from 0 to 100."
+  invalid-time: "<prefix><red>{value} is not a time. Try 90, 90s, 10m or 1h30m."
+  menu-full: "<prefix><red>A mine can hold up to 45 different blocks."
+  block-set: "<prefix><gray>{block} set to <white>{percent}%<gray> in <white>{mine}<gray>. Total is <white>{total}%<gray>."
+  block-removed: "<prefix><gray>{block} removed from <white>{mine}<gray>. Total is <white>{total}%<gray>."
+  block-not-in-mine: "<prefix><red>{block} is not in {mine}."
+  timer-set: "<prefix><gray>{mine} now resets every <white>{interval}<gray>."
+  timer-off: "<prefix><gray>{mine} no longer resets on a timer."
+  percent-set: "<prefix><gray>{mine} now resets when <white>{reset-percent}<gray> is mined."
+  percent-off: "<prefix><gray>{mine} no longer resets by percent mined."
+  spawn-set: "<prefix><gray>Players will go here when <white>{mine}<gray> resets."
+  spawn-cleared: "<prefix><gray>{mine} sends players to the middle of its top again."
+  displayname-set: "<prefix><gray>Display name set to <white>{mine}<gray>."
+  teleporting: "<prefix><gray>Teleporting to <white>{mine}<gray>."
+  world-missing: "<prefix><red>The world of {mine} is not loaded."
+  reset-started: "<prefix><green>Resetting <white>{mine}<green>."
+  reset-running: "<prefix><gray>{mine} is already resetting."
+  reset-no-blocks: "<prefix><red>{mine} has no blocks. Add some with /rexmines edit {id}."
+  reset-all: "<prefix><green>Resetting {count} mine(s)."
+  reset-warning: "<prefix><white>{mine} <gray>resets in <yellow>{time}<gray>."
+  reset-broadcast: "<prefix><white>{mine} <gray>has been reset."
+  teleported: "<prefix><gray>You were moved out of <white>{mine}<gray> while it refills."
+  usage-create: "<prefix><gray>Use <white>/rexmines create <name>"
+  usage-redefine: "<prefix><gray>Use <white>/rexmines redefine <mine>"
+  usage-delete: "<prefix><gray>Use <white>/rexmines delete <mine>"
+  usage-info: "<prefix><gray>Use <white>/rexmines info <mine>"
+  usage-edit: "<prefix><gray>Use <white>/rexmines edit <mine>"
+  usage-set: "<prefix><gray>Use <white>/rexmines set <mine> <block> <percent>"
+  usage-remove: "<prefix><gray>Use <white>/rexmines remove <mine> <block>"
+  usage-timer: "<prefix><gray>Use <white>/rexmines timer <mine> <time|off>"
+  usage-percent: "<prefix><gray>Use <white>/rexmines percent <mine> <percent|off>"
+  usage-setspawn: "<prefix><gray>Use <white>/rexmines setspawn <mine> [clear]"
+  usage-displayname: "<prefix><gray>Use <white>/rexmines displayname <mine> <text>"
+  usage-tp: "<prefix><gray>Use <white>/rexmines tp <mine>"
+  usage-reset: "<prefix><gray>Use <white>/rexmines reset <mine>"
