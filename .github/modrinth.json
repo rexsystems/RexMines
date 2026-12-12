@@ -1,0 +1,10 @@
+{
+  "title": "RexMines",
+  "slug": "rexmines",
+  "summary": "Self-refilling mines for Paper, Purpur and Folia. No WorldEdit needed: pick two corners, add blocks with chances, and it refills on a timer or when mined.",
+  "categories": [
+    "economy",
+    "game-mechanics"
+  ],
+  "min_game_version": "1.21"
+}
