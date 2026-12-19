@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexMines logo" width="128">
+</p>
+
 # RexMines
 
 Self-refilling mines for Paper, Purpur, and Folia. No WorldEdit needed: pick two corners with the wand, create the mine, add blocks with chances, and it refills itself on a timer, when enough of it is mined, or on command.
